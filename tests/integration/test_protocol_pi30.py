@@ -16,6 +16,19 @@ from mppsolar.protocols.pi30 import pi30 as pi
 class test_pi30_decode(unittest.TestCase):
     maxDiff = None
 
+    def test_qmod_unexpected_mode(self):
+        protocol = pi()
+        for response, value in ((b"(ACK9 \r", "ACK"), (b'(236.8"\xa5\r', "236.8")):
+            with self.subTest(value=value):
+                result = protocol.decode(response, "QMOD")
+                self.assertNotIn("Device Mode", result)
+                message, unit = result["ERROR"]
+                self.assertIn("QMOD", message)
+                self.assertIn("Device Mode", message)
+                self.assertIn(value, message)
+                self.assertIn("P, S, L, B, F, H, Y", message)
+                self.assertEqual(unit, "")
+
     def test_pi30_QPI(self):
         """test the decode of a QPI response"""
         protocol = pi()
