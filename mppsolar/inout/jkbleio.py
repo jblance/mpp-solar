@@ -35,6 +35,9 @@ class JkBleIO(BaseIO):
         log.info(f"full command {full_command} for command {command}")
 
         command_defn = protocol.get_command_defn(command)
+        if not command_defn or "record_type" not in command_defn:
+            protocol_name = protocol.get_protocol_id().decode()
+            return {"ERROR": [f"{protocol_name} command {command} is not supported over JK Bluetooth", ""]}
         record_type = command_defn["record_type"]
         log.debug(f"expected record type {record_type} for command {command}")
 
