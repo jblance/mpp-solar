@@ -43,4 +43,4 @@ class test_jk02_32_decode(unittest.TestCase):
         self.assertEqual(result["Nominal_Capacity"], [105.0, "Ah"])
         self.assertEqual(result["Cycle_Count"], [1, ""])
         self.assertEqual(result["Cycle_Capacity"], [139.043, "Ah"])
-        self.assertEqual(result["Time"], ["33D11H33M12S", ""])
+        self.assertEqual(result["Time"], ["227D15H53M28S", ""])

@@ -108,8 +108,8 @@ NEW_COMMANDS = {
             ["LittleHex2UInt:r/1000", 4, "Cycle_Capacity", "Ah"],  # Unknown10+11
             ["discard", 2, "Unknown12", ""],
             ["discard", 2, "Unknown13", ""],
-            ["uptime", 3, "Time", ""],
-            ["discard", 2, "Unknown15", ""],
+            ["uptime", 4, "Time", ""],
+            ["discard", 1, "Unknown15", ""],
             ["discard", 2, "Unknown16", ""],
             ["discard", 2, "Unknown17", ""],
             ["discard", 12, "discard6", ""],
