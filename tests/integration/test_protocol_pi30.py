@@ -29,6 +29,20 @@ class test_pi30_decode(unittest.TestCase):
                 self.assertIn("P, S, L, B, F, H, Y", message)
                 self.assertEqual(unit, "")
 
+    def test_qmod_standby_sample(self):
+        """The test port's standby reply must reach the mode decoder."""
+        protocol = pi()
+        sample = protocol.get_command_defn("QMOD")["test_responses"][0]
+        result = protocol.decode(sample, "QMOD")
+        self.assertEqual(result.get("Device Mode"), ["Standby", ""], result)
+
+    def test_qmod_bad_checksum(self):
+        """Reject a damaged reply before interpreting its mode."""
+        result = pi().decode(b"(ACK9!\r", "QMOD")
+        self.assertEqual(result["validity check"], ["Error: Invalid response CRCs", ""])
+        self.assertNotIn("ERROR", result)
+        self.assertNotIn("Device Mode", result)
+
     def test_pi30_QPI(self):
         """test the decode of a QPI response"""
         protocol = pi()
