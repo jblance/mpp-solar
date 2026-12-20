@@ -16,6 +16,33 @@ from mppsolar.protocols.pi30 import pi30 as pi
 class test_pi30_decode(unittest.TestCase):
     maxDiff = None
 
+    def test_qmod_unexpected_mode(self):
+        protocol = pi()
+        for response, value in ((b"(ACK9 \r", "ACK"), (b'(236.8"\xa5\r', "236.8")):
+            with self.subTest(value=value):
+                result = protocol.decode(response, "QMOD")
+                self.assertNotIn("Device Mode", result)
+                message, unit = result["ERROR"]
+                self.assertIn("QMOD", message)
+                self.assertIn("Device Mode", message)
+                self.assertIn(value, message)
+                self.assertIn("P, S, L, B, F, H, Y", message)
+                self.assertEqual(unit, "")
+
+    def test_qmod_standby_sample(self):
+        """The test port's standby reply must reach the mode decoder."""
+        protocol = pi()
+        sample = protocol.get_command_defn("QMOD")["test_responses"][0]
+        result = protocol.decode(sample, "QMOD")
+        self.assertEqual(result.get("Device Mode"), ["Standby", ""], result)
+
+    def test_qmod_bad_checksum(self):
+        """Reject a damaged reply before interpreting its mode."""
+        result = pi().decode(b"(ACK9!\r", "QMOD")
+        self.assertEqual(result["validity check"], ["Error: Invalid response CRCs", ""])
+        self.assertNotIn("ERROR", result)
+        self.assertNotIn("Device Mode", result)
+
     def test_pi30_QPI(self):
         """test the decode of a QPI response"""
         protocol = pi()

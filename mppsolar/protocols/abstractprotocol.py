@@ -335,7 +335,12 @@ class AbstractProtocol(metaclass=abc.ABCMeta):
                     msgs[key] = [resp_format[2][int(result)], ""]
                 # eg. ['keyed', 'Machine type', {'00': 'Grid tie', '01': 'Off Grid', '10': 'Hybrid'}],
                 elif resp_format[0] == "keyed":
-                    msgs[key] = [resp_format[2][result], ""]
+                    choices = resp_format[2]
+                    if result not in choices:
+                        expected = ", ".join(choices)
+                        message = f"{command}: unexpected {key} value {result!r}; expected one of {expected}"
+                        return {"ERROR": [message, ""]}
+                    msgs[key] = [choices[result], ""]
                 # eg. ['flags', 'Device status', [ 'is_load_on', 'is_charging_on' ...
                 elif resp_format[0] == "flags":
                     for j, flag in enumerate(result):

@@ -518,7 +518,7 @@ QUERY_COMMANDS = {
             ]
         ],
         "test_responses": [
-            b"(S\x64\x39\r",
+            b"(S\xe5\xd9\r",
         ],
     },
     "QMN": {
