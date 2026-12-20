@@ -1093,9 +1093,7 @@ class pi17(AbstractProtocol):
         Override the default get_responses as its different
         """
         response = raw_response.replace(b" ", b",")
-        print(f"raw_response: {raw_response}")
         responses = response.split(b",")
-        print(f"response: {response}")
         if responses[0] == b"^0\x1b\xe3\r":
             # is a reject response
             return ["NAK"]
