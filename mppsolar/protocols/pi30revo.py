@@ -23,7 +23,7 @@ COMMANDS = {
             b"(NAK\x03\r",
             b"(ACK\x39\x20\r",
         ],
-        "regex": "PSET(\d+ \d+[.]\d+ \d+[.]\d+ \d+[.]\d+ \d+[.]\d+ \d+ \d+ \d+ \d+ \d+ \d+ \d+.*)$",  # pylint: disable=W1401 # noqa: W605
+        "regex": r"PSET(\d+ \d+[.]\d+ \d+[.]\d+ \d+[.]\d+ \d+[.]\d+ \d+ \d+ \d+ \d+ \d+ \d+ \d+.*)$",
     },
     "_PSET": {
         # 'PSET011103 56.0 56.7 47.0 47.0 030 000 2024 02 20 07 22 00'
@@ -40,7 +40,7 @@ COMMANDS = {
             b"(NAK\x03\r",
             b"(ACK\x39\x20\r",
         ],
-        "regex": "_PSET(\d+ \d+[.]\d+ \d+[.]\d+ \d+[.]\d+ \d+[.]\d+ \d+ \d+ \d+ \d+ \d+ \d+ \d+.*)$",  # pylint: disable=W1401 # noqa: W605
+        "regex": r"_PSET(\d+ \d+[.]\d+ \d+[.]\d+ \d+[.]\d+ \d+[.]\d+ \d+ \d+ \d+ \d+ \d+ \d+ \d+.*)$",
     },
     "PQSE": {
         "name": "PQSE",

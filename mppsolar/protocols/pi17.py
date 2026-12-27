@@ -602,7 +602,7 @@ SETTER_COMMANDS = {
             b"^1\x0b\xc2\r",
             b"^0\x1b\xe3\r",
         ],
-        "regex": "GPMP(0[10]\d\d\d\d)$",
+        "regex": r"GPMP(0[10]\d\d\d\d)$",
     },
     "LON": {
         "name": "LON",
