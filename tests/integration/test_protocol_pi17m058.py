@@ -74,7 +74,7 @@ class test_pi17_decode(unittest.TestCase):
         try:
             expected = "17:050\n"
             result = subprocess.run(
-                ["poetry", "run", "mpp-solar", "-p", "test", "-P", "pi17", "--getDeviceId", "-o", "value"],
+                ["poetry", "run", "mpp-solar", "-p", "test", "-P", "PI17m058", "--getDeviceId", "-o", "value"],
                 check=True,
                 capture_output=True,
                 text=True,
