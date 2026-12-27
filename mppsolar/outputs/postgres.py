@@ -1,4 +1,5 @@
 import logging
+import re
 from datetime import datetime
 
 try:
@@ -52,7 +53,11 @@ class postgres(baseoutput):
         (data, tag, keep_case, filter_, excl_filter) = get_common_params(kwargs)
 
         postgres_url = get_kwargs(kwargs, "postgres_url")
-        log.debug(f"Connecting to {postgres_url}")
+        postgres_table = get_kwargs(kwargs, "postgres_table") or "mppsolar"
+        name = get_kwargs(kwargs, "name")
+        if not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", postgres_table):
+            raise ValueError(f"Invalid PostgreSQL table name: {postgres_table!r}")
+        log.debug(f"Connecting to {postgres_url} (table: {postgres_table})")
         conn = psycopg2.connect(postgres_url)
 
         msgs = []
@@ -71,11 +76,16 @@ class postgres(baseoutput):
         try:
             for msg in msgs:
                 command = msg.pop("_command")
+                if name and name != "unnamed":
+                    msg["name"] = name
                 msg['updated'] = now
                 log.debug(conn)
                 cursor = conn.cursor()
                 log.debug(cursor)
-                cursor.execute('insert into mppsolar (command,data, updated) values (%s,%s,%s)', (command, msg, now))
+                cursor.execute(
+                    f"insert into {postgres_table} (command,data, updated) values (%s,%s,%s)",
+                    (command, msg, now),
+                )
                 conn.commit()
                 inserted += 1
                 cursor.close()

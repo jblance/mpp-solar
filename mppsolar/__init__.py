@@ -151,6 +151,11 @@ def main():
         help="PostgresSQL connection url, example postgresql://user:password@server:5432/postgres",
     )
     parser.add_argument(
+        "--postgres_table",
+        help="PostgresSQL table name (default: mppsolar)",
+        default="mppsolar",
+    )
+    parser.add_argument(
         "--mongo_url",
         help="Mongo connection url, example mongodb://user:password@ip:port/admindb",
     )
@@ -444,7 +449,8 @@ def main():
     udp_port = args.udpport
     log.debug(f"udp port {udp_port}")
     postgres_url = args.postgres_url
-    log.debug(f"Using Postgres {postgres_url}")
+    postgres_table = args.postgres_table
+    log.debug(f"Using Postgres {postgres_url} with table {postgres_table}")
     mongo_url = args.mongo_url
     mongo_db = args.mongo_db
     log.debug(f"Using Mongo {mongo_url} with {mongo_db}")
@@ -503,6 +509,7 @@ def main():
             excl_filter = config[section].get("exclfilter", fallback=None)
             udp_port = config[section].get("udpport", fallback=None)
             postgres_url = config[section].get("postgres_url", fallback=None)
+            postgres_table = config[section].get("postgres_table", fallback=postgres_table)
             mongo_url = config[section].get("mongo_url", fallback=None)
             mongo_db = config[section].get("mongo_db", fallback=None)
             push_url = config[section].get("push_url", fallback=push_url)
@@ -524,6 +531,7 @@ def main():
                 mqtt_broker=mqtt_broker,
                 udp_port=udp_port,
                 postgres_url=postgres_url,
+                postgres_table=postgres_table,
                 mongo_url=mongo_url,
                 mongo_db=mongo_db,
                 push_url=push_url,
@@ -658,6 +666,7 @@ def main():
                     mqtt_broker=mqtt_broker,
                     udp_port=udp_port,
                     postgres_url=postgres_url,
+                postgres_table=postgres_table,
                     mongo_url=mongo_url,
                     mongo_db=mongo_db,
                     push_url=push_url,
