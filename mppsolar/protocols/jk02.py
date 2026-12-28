@@ -45,7 +45,7 @@ NEW_COMMANDS = {
             ["discard", 4, "discard1", ""],
             ["LittleHex2Short:r/1000", 2, "Average_Cell_Voltage", "V"],
             ["LittleHex2Short:r/1000", 2, "Delta_Cell_Voltage", "V"],
-            ["LittleHex2Short:r/1000", 2, "Current_Balancer", ""],
+            ["discard", 2, "discard1_1", ""],  # highest and lowest cell number, one byte each
             ["LittleHex2Short:r/1000", 2, "Resistance_Cell01", "Ohm"],
             ["LittleHex2Short:r/1000", 2, "Resistance_Cell02", "Ohm"],
             ["LittleHex2Short:r/1000", 2, "Resistance_Cell03", "Ohm"],
@@ -72,13 +72,14 @@ NEW_COMMANDS = {
             ["LittleHex2Short:r/1000", 2, "Resistance_Cell24", "Ohm"],
             ["discard", 6, "discard2", ""],
             ["LittleHex2UInt:r/1000", 4, "Battery_Voltage", "V"],
-            ["LittleHex2UInt", 4, "Battery_Power", "W"],
-            ["LittleHex2Int:r/1000", 4, "Balance_Current", "A"],  # signed int32
+            ["LittleHex2UInt:r/1000", 4, "Battery_Power", "W"],
+            ["LittleHex2Int:r/1000", 4, "Battery_Current", "A"],  # signed int32
             # ["discard", 8, "discard3", ""],
             ["LittleHex2Short:r/10", 2, "Battery_T1", "°C"],
             ["LittleHex2Short:r/10", 2, "Battery_T2", "°C"],
             ["LittleHex2Short:r/10", 2, "MOS_Temp", "°C"],
-            ["discard", 4, "discard4", ""],  # discard4
+            ["discard", 2, "discard4", ""],  # discard4
+            ["LittleHex2Short:r/1000", 2, "Balance_Current", "A"],  # signed int16
             ["discard", 1, "discard4_1", ""],  # added
             ["Hex2Int", 1, "Percent_Remain", "%"],
             ["LittleHex2UInt:r/1000", 4, "Capacity_Remain", "Ah"],  # Unknown6+7
@@ -97,8 +98,8 @@ NEW_COMMANDS = {
             ["discard", 2, "Unknown18", ""],
             ["discard", 2, "Unknown19", ""],
             ["discard", 2, "Unknown20", ""],
-            ["LittleHex2Short:r/1000", 2, "Current_Charge", ""],  # Unknown21
-            ["LittleHex2Short:r/1000", 2, "Current_Discharge", ""],  # Unknown22
+            ["discard", 2, "Unknown21", ""],  # Unknown21
+            ["discard", 2, "Unknown22", ""],  # Unknown22
             ["discard", 2, "Unknown23", ""],
             ["discard", 2, "Unknown24", ""],
             ["discard", 2, "Unknown25", ""],
