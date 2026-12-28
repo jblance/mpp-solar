@@ -83,7 +83,6 @@ class test_jk02_decode(unittest.TestCase):
             "Voltage_Cell24": [0.0, "V"],
             "Average_Cell_Voltage": [3.356, "V"],
             "Delta_Cell_Voltage": [0.053, "V"],
-            "Current_Balancer": [0.516, ""],
             "Resistance_Cell01": [0.155, "Ohm"],
             "Resistance_Cell02": [0.198, "Ohm"],
             "Resistance_Cell03": [0.16, "Ohm"],
@@ -109,7 +108,8 @@ class test_jk02_decode(unittest.TestCase):
             "Resistance_Cell23": [0.0, "Ohm"],
             "Resistance_Cell24": [0.0, "Ohm"],
             "Battery_Voltage": [53.692, "V"],
-            "Battery_Power": [0, "W"],
+            "Battery_Power": [0.0, "W"],
+            "Battery_Current": [0.0, "A"],
             "Balance_Current": [0.0, "A"],
             "Battery_T1": [28.6, "°C"],
             "Battery_T2": [27.8, "°C"],
@@ -120,10 +120,24 @@ class test_jk02_decode(unittest.TestCase):
             "Cycle_Count": [0, ""],
             "Cycle_Capacity": [85.468, "Ah"],
             "Time": ["16D18H39M52S", ""],
-            "Current_Charge": [0.004, ""],
-            "Current_Discharge": [0.0, ""],
         }
         protocol.get_full_command(command)
         result = protocol.decode(response, command)
         # print(result)
         self.assertEqual(result, expected)
+
+    def test_getCellData_discharging(self):
+        """the battery current, balance current and power while the battery is discharging"""
+        protocol = pi()
+        response = bytes.fromhex(
+            "55aaeb9002eec30ec00ed20eb60ece0ec60ec00ebd0ecb0ecd0ec10ed20ec00ec60e0000000000000000000000000000000000000000ff3f0000c60e180006057d007500710073007100690068006b006c00670065008000850068000000000000000000000000000000000000000000000000000000d9ce00001a8305005ae5ffff3a01c7000d01000026f90253a51b02007088020013000000c3fe31006400ef022eb88b0001015c060000000000000000000000000700010000002a0400002000cb2741409000000005ffffff0000000100030000628faf000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000004c"
+        )
+        command = "getCellData"
+        protocol.get_full_command(command)
+        result = protocol.decode(response, command)
+        self.assertEqual(result["Battery_Voltage"], [52.953, "V"])
+        self.assertEqual(result["Battery_Current"], [-6.822, "A"])
+        self.assertEqual(result["Battery_Power"], [361.242, "W"])
+        self.assertEqual(result["Balance_Current"], [-1.754, "A"])
+        self.assertEqual(result["MOS_Temp"], [26.9, "°C"])
+        self.assertEqual(result["Percent_Remain"], [83, "%"])
